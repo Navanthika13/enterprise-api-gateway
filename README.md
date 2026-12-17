@@ -1,34 +1,174 @@
-# Enterprise API Gateway and Middleware System
 
-Independent Express/TypeScript API gateway with PostgreSQL-backed users and RBAC, optional Redis cache, security middleware, a React dashboard, and automated backend tests.
+# Enterprise API Gateway & Middleware System
 
-## Quick start
+A secure and scalable API Gateway built using Node.js, Express.js, TypeScript, PostgreSQL, Redis, and React.
 
-1. Install Node.js 20+ and PostgreSQL. Redis is optional; when unavailable, cache operations use a process-local fallback and status reports Redis as disconnected.
-2. Copy `.env.example` to `.env`; configure `DATABASE_URL`, a unique `JWT_SECRET` (at least 32 characters), and the seed admin credentials.
-3. Create the configured PostgreSQL database.
-4. Run `npm install`, `npm run db:migrate`, `npm run db:seed`, then `npm run dev`.
-5. In another terminal run `npm run dev --workspace frontend` and open the Vite URL.
+## Features
 
-The backend listens on port 4000 by default; the dashboard uses `VITE_API_URL` or `http://localhost:4000`. The admin login credentials are those configured through `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD`. Never use the example credentials outside local development.
+- JWT Authentication
+- Role-Based Access Control (RBAC)
+- Advanced Express.js Middleware
+- Request Validation using Zod
+- PostgreSQL Database Integration
+- Redis Caching
+- Centralized Error Handling
+- Request Logging and Monitoring
+- IP Access Control
+- Input Sanitization
+- Secure File Upload
+- API Versioning
+- React Monitoring Dashboard
+- Automated Backend Testing
 
-## API
+## Technology Stack
 
-- `GET /health`
-- `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `GET /api/v1/auth/profile`
-- `GET /api/v1/gateway/status`
-- `GET /api/v1/security/protected`, `GET /api/v1/security/admin`, `POST /api/v1/security/validate`
-- `GET /api/v1/monitoring/metrics` (admin)
-- `GET /api/v1/cache/status`, `POST /api/v1/cache/clear` (admin)
-- `POST /api/v1/files/upload` (authenticated multipart field `file`; JPEG, PNG, or PDF up to configured limit)
-- Swagger UI: `/api-docs`
+| Technology | Purpose |
+|---|---|
+| Node.js | Runtime Environment |
+| Express.js | Backend Framework |
+| TypeScript | Programming Language |
+| PostgreSQL | Database |
+| TypeORM | ORM |
+| Redis | Caching |
+| JWT | Authentication |
+| Zod | Validation |
+| React | Frontend |
+| Vite | Frontend Build Tool |
+| Tailwind CSS | Styling |
+| Jest | Testing |
 
-Successful responses have `success`, `message`, `data`, and `requestId`; errors have `success`, `message`, `errors`, and `requestId`. Authentication uses `Authorization: Bearer <JWT>`.
+## Project Structure
 
-## Configuration and operations
+```text
+enterprise-api-gateway/
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── entities/
+│   │   ├── middleware/
+│   │   ├── migrations/
+│   │   ├── routes/
+│   │   ├── seeders/
+│   │   ├── services/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   └── validators/
+│   └── tests/
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── App.tsx
+│       └── api.ts
+├── docs/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+```
 
-See [docs/architecture.md](docs/architecture.md), [docs/security.md](docs/security.md), and [docs/operations.md](docs/operations.md) for request lifecycle, middleware behavior, database/Redis configuration, migrations, tests, and operational limitations.
+## Installation
 
-## Validation
+### 1. Clone Repository
 
-Run `npm test`, `npm run build`, and `npm run audit`. PostgreSQL migrations and database-backed registration/login require a configured PostgreSQL instance; Redis-backed cache and distributed rate limiting require a reachable Redis instance. The backend tests include injected app services and do not claim a live external Redis/PostgreSQL check.
+```bash
+git clone https://github.com/Navanthika13/enterprise-api-gateway.git
+cd enterprise-api-gateway
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure PostgreSQL, JWT, and Redis credentials in `.env`.
+
+### 4. Configure Database
+
+Create the PostgreSQL database and run the project migrations.
+
+```bash
+npm run db:migrate
+npm run db:seed
+```
+
+### 5. Start Backend
+
+```bash
+npm run dev
+```
+
+### 6. Start Frontend
+
+```bash
+npm run dev --workspace frontend
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Health Check |
+| POST | `/api/v1/auth/login` | User Login |
+| POST | `/api/v1/auth/register` | User Registration |
+| GET | `/api/v1/auth/profile` | User Profile |
+| GET | `/api/v1/monitoring/metrics` | API Monitoring |
+| GET | `/api/v1/cache/status` | Cache Status |
+| POST | `/api/v1/files/upload` | File Upload |
+
+API Documentation: `/api-docs`
+
+## Testing
+
+```bash
+npm test
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+## Security
+
+- JWT-based authentication
+- Role and permission-based authorization
+- Request validation
+- Input sanitization
+- IP access restrictions
+- Secure environment configuration
+- Centralized error handling
+
+## Learning Outcomes
+
+- Advanced Node.js and Express.js
+- Middleware architecture
+- Authentication and authorization
+- REST API development
+- PostgreSQL and Redis integration
+- Backend security
+- React frontend integration
+- API testing and debugging
+
+## Developer
+
+**Navanthika Chinnusamy**
+
+B.Tech Information Technology
+
+GitHub: https://github.com/Navanthika13
+
+LinkedIn: https://www.linkedin.com/in/navanthika-chinnusamy-924560388/
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
